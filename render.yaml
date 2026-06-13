@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: company-website-finder
+    runtime: node
+    region: oregon
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3003
+      - key: BRAVE_API_KEY
+        sync: false        # set manually in Render dashboard — never committed
+      - key: GOOGLE_CSE_KEY
+        sync: false
+      - key: GOOGLE_CSE_ID
+        sync: false
